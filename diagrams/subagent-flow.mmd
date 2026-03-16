@@ -1,0 +1,8 @@
+flowchart LR
+  P[Parent task] --> S1[Bounded subagent A]
+  P --> S2[Bounded subagent B]
+  S1 --> R1[Progress and result]
+  S2 --> R2[Progress and result]
+  R1 --> P
+  R2 --> P
+  P --> C[Parent continuation]

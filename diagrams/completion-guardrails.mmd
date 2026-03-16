@@ -1,0 +1,8 @@
+flowchart TD
+  A[Model attempts completion] --> B{Unresolved tool failures?}
+  B -->|Yes| R[Reject and reinject feedback]
+  B -->|No| C{Open work or todos?}
+  C -->|Yes| R
+  C -->|No| D{Verification satisfied?}
+  D -->|No| R
+  D -->|Yes| E[Accept completion]

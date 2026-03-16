@@ -1,0 +1,15 @@
+stateDiagram-v2
+  [*] --> no_task
+  no_task --> running: task created
+  running --> streaming: command output
+  streaming --> running: output consumed
+  running --> waiting_for_permission: approval needed
+  waiting_for_permission --> running: approved
+  running --> waiting_for_input: user input needed
+  waiting_for_input --> running: input received
+  running --> resumable: paused
+  resumable --> running: resumed
+  running --> completed: completion accepted
+  running --> failed_terminal: terminal blocker
+  completed --> [*]
+  failed_terminal --> [*]
