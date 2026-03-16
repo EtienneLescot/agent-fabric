@@ -1,6 +1,8 @@
-# Coding Agent Runtime Patterns
+# Agent Fabric
 
-This repository studies whether modern coding agents are converging on a shared runtime behavior contract even though they do not share one standard implementation. The working thesis is that the convergence is real, but it lives at the level of execution semantics such as tool-result loops, guarded completion, recoverable failures, state machines, context compaction, bounded subagents, and policy insertion points.
+Patterns, contracts, and architecture for coding-agent runtimes.
+
+Agent Fabric studies whether modern coding agents are converging on a shared runtime behavior contract even though they do not share one standard implementation. The working thesis is that the convergence is real, but it lives at the level of execution semantics such as tool-result loops, guarded completion, recoverable failures, state machines, context compaction, bounded subagents, and policy insertion points.
 
 ## What This Repo Is
 
