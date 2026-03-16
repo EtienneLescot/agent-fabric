@@ -2,6 +2,22 @@
 
 This catalog tracks candidate runtime patterns that appear to recur across coding agents. Each pattern page should distinguish observed convergence from proposed standardization.
 
+## Current Opinionated Summary
+
+If this repository had to summarize the emerging pattern in one sentence, it would say this:
+
+The most reusable coding-agent runtime looks like a guarded tool-result loop with explicit completion, recoverable failures, explicit runtime state, and policy boundaries around tool use and stopping.
+
+The patterns that currently look closest to standardization are:
+
+- tool-result loop,
+- explicit completion action,
+- recoverable tool errors,
+- command-output streaming,
+- a minimal state model that the UI can read without transcript parsing.
+
+For a prose overview rather than a matrix, read [synthesis/standardization-view.md](../synthesis/standardization-view.md).
+
 ## Comparative Matrix
 
 | Pattern Or Capability | Roo Code | Cline | Claude Code | Copilot | Cursor | OpenHands | Confidence |

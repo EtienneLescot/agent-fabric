@@ -4,6 +4,61 @@ Patterns, contracts, and architecture for coding-agent runtimes.
 
 Agent Fabric studies whether modern coding agents are converging on a shared runtime behavior contract even though they do not share one standard implementation. The working thesis is that the convergence is real, but it lives at the level of execution semantics such as tool-result loops, guarded completion, recoverable failures, state machines, context compaction, bounded subagents, and policy insertion points.
 
+## Current View
+
+If this repository had to make one opinionated claim today, it would be this:
+
+Modern coding agents are converging on a runtime pattern built around a tool-result loop with explicit completion, recoverable failures, inspectable runtime state, and policy interception at tool and stop boundaries.
+
+The current best candidate for the emerging standard shape is:
+
+1. a `Task` persists across many turns,
+2. each `Turn` produces tool calls, recovery actions, or a completion attempt,
+3. tool failures stay in-band as structured inputs to the next turn,
+4. completion is a privileged runtime action, not just assistant text,
+5. runtime state is exposed separately from the transcript,
+6. compaction and resumability are runtime responsibilities,
+7. subagents are bounded, observable, and optional,
+8. hooks and policy layers sit around the core loop rather than inside every product-specific rule.
+
+The most standardizable parts today appear to be the tool-result loop, explicit completion, recoverable tool failures, and command-output streaming. The runtime contract proposed by this repo is an attempt to formalize those recurring behaviors without overfitting to any one product shell.
+
+```mermaid
+flowchart TD
+	A[User creates or resumes task]
+	B[Runtime owns task state]
+	C[Model produces next turn]
+	D{Tool call?}
+	E[Execute tool]
+	F[Structured tool result]
+	G{Completion attempt?}
+	H[Run completion guardrails]
+	I{Accepted?}
+	J[Task completed]
+	K[Reject completion and reinject feedback]
+	L{Context pressure or pause?}
+	M[Compact or checkpoint]
+	N[Resume with preserved task state]
+	O[Policy and hooks can intercept tool use or stopping]
+
+	A --> B --> C
+	C --> D
+	D -->|yes| E --> F --> O --> G
+	D -->|no| G
+	G -->|yes| H --> I
+	I -->|yes| J
+	I -->|no| K --> L
+	G -->|no| L
+	L -->|yes| M --> N --> C
+	L -->|no| C
+```
+
+For the shortest path through the repo:
+
+1. start with [synthesis/executive-summary.md](synthesis/executive-summary.md),
+2. then read [patterns/README.md](patterns/README.md),
+3. then read [synthesis/standardization-view.md](synthesis/standardization-view.md).
+
 ## What This Repo Is
 
 - A research and design repository about coding-agent runtime behavior.
@@ -67,6 +122,8 @@ Tier 3 runtime neighbors:
 - [research/corpus.md](research/corpus.md): systems in scope, review depth, and current status.
 - [research/methodology.md](research/methodology.md): evidence rules and interpretation criteria.
 - [patterns/README.md](patterns/README.md): pattern catalog and comparative matrix.
+- [synthesis/executive-summary.md](synthesis/executive-summary.md): the fastest overview of the current thesis and standardization view.
+- [synthesis/standardization-view.md](synthesis/standardization-view.md): the current opinionated summary of the convergent pattern.
 - [synthesis/runtime-contract.md](synthesis/runtime-contract.md): proposed generic runtime contract.
 - [synthesis/reference-architecture.md](synthesis/reference-architecture.md): layering and control-flow proposal.
 - [build-from-zero/repo-spec.md](build-from-zero/repo-spec.md): implementation-oriented spec for a future runtime repo.

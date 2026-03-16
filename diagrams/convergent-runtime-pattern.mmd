@@ -1,0 +1,27 @@
+flowchart TD
+  A[User creates or resumes task]
+  B[Runtime owns task state]
+  C[Model produces next turn]
+  D{Tool call?}
+  E[Execute tool]
+  F[Structured tool result]
+  G{Completion attempt?}
+  H[Run completion guardrails]
+  I{Accepted?}
+  J[Task completed]
+  K[Reject completion and reinject feedback]
+  L{Context pressure or pause?}
+  M[Compact or checkpoint]
+  N[Resume with preserved task state]
+  O[Policy and hooks can intercept tool use or stopping]
+
+  A --> B --> C
+  C --> D
+  D -->|yes| E --> F --> O --> G
+  D -->|no| G
+  G -->|yes| H --> I
+  I -->|yes| J
+  I -->|no| K --> L
+  G -->|no| L
+  L -->|yes| M --> N --> C
+  L -->|no| C
